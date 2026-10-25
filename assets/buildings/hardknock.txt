@@ -15,3 +15,4 @@ sign BLD_HK_SIGN
 welcome BLD_HK_WELCOME
 palette magenta
 calls 3
+music hardknock

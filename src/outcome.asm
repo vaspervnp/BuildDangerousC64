@@ -26,6 +26,8 @@ PANEL_VALUE_COL = 28            ; 4-digit values; the score starts 2 columns ear
 
 ; Start building bld_ptr from scratch, with its intro. Score and energy carry over.
 building_new
+        lda #TUNE_NONE              ; the outdoor scenes have the crowd and the speeches
+        sta snd_want
         jsr palette_black
         lda bld_ptr
         sta ptr
@@ -42,6 +44,8 @@ building_new
 
 ; The intro is over (or skipped): Thanos is through the door.
 play_begin
+        lda bld_tune                ; the building's own theme
+        sta snd_want
         jsr blackout_reset
         lda #GS_PLAY
         sta game_state
@@ -116,6 +120,8 @@ play_update
 
 ; In: A = OUT_*. Adds the bonuses (wins only), then plays that ending's outdoor scene.
 outcome_start
+        ldx #TUNE_NONE
+        stx snd_want
         pha
         jsr blackout_reset          ; lights on for the crowd
         jsr palette_normal

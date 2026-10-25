@@ -50,6 +50,21 @@ _scan   lda #$ff                    ; joystick 1 first ($dc00 all high: no colum
         bpl -
         lda #$ff                    ; no column: joystick 2 reads true
         sta CIA1_PRA
+        lda kb_rows+4               ; N or F1: the music on / off (music_key)
+        and #$80
+        sta tmp2
+        lda kb_rows
+        and #$10
+        ora tmp2
+        tax
+        lda mus_key
+        stx mus_key
+        bne +
+        txa
+        beq +
+        lda #1
+        sta mus_key_new
++
         ldx #0
 -       lda key_map,x               ; column, bit mask, KEY_*; $ff ends it
         bmi _shifted
@@ -181,3 +196,26 @@ key_map
         .byte 5, $04, KEY_LANG          ; L
         .byte 7, $80, KEY_PAUSE         ; RUN/STOP
         .byte $ff
+
+; N / F1 pressed (input_read): the music off, or on again. In a building it says so on
+; the caption line.
+music_key
+        lda mus_key_new
+        bne +
+        rts
++       lda #0
+        sta mus_key_new
+        lda mus_on
+        eor #1
+        sta mus_on
+        lda game_state
+        cmp #GS_PLAY
+        bne +
+        lda paused
+        bne +
+        ldx mus_on
+        lda music_lines,x
+        jmp caption_show
++       rts
+
+music_lines     .byte STR_MUSIC_OFF, STR_MUSIC_ON

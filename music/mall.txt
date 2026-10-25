@@ -1,0 +1,25 @@
+# Big Box Mall: elevator muzak, a bossa in C - electric piano, soft bass, rim clicks.
+# tune: mall
+# quarter: 24
+# loop: yes
+
+pat ma: @epiano E5/4. D5/8 E5/4 G5/4 | A5/2 G5/4 E5/4 | F5/4. E5/8 D5/4 A4/4 | B4/2 r/2 |
+        E5/4. D5/8 E5/4 G5/4 | C6/2 B5/4 A5/4 | A5/4. G5/8 F5/4 D5/4 | G5/2 G5/2
+pat mb: @vibes A5/4. G5/8 A5/4 C6/4 | B5/2 G5/4 E5/4 | F5/4. E5/8 F5/4 A5/4 | G5/2 r/2 |
+        A5/4. G5/8 A5/4 C6/4 | E6/2 D6/4 B5/4 | C6/4 A5/4 F5/4 D5/4 | B4/2 D5/4 G5/4
+
+# bossa bass: the root, then the fifth on the "and" of two (half a bar)
+pat bh: @dbass C2/4. G2/8
+seq bA: bh*2 bh-3*2 bh+2*2 bh-5*2 bh*2 bh-3*2 bh+2*2 bh-5*2
+seq bB: bh+5*2 bh+4*2 bh+2*2 bh-5*2 bh+5*2 bh+4*2 bh+2*2 bh-5*2
+
+# rim click and the chord, half a bar
+pat cM: @rim C3/8. @arpM7 C4/8 @rim C3/16 @arpM7 C4/8
+pat cm: @rim C3/8. @arpm7 C4/8 @rim C3/16 @arpm7 C4/8
+pat c7: @rim C3/8. @arp7 C4/8 @rim C3/16 @arp7 C4/8
+seq cA: cM*2 cm+9*2 cm+2*2 c7+7*2 cM*2 cm+9*2 cm+2*2 c7+7*2
+seq cB: cM+5*2 cm+4*2 cm+2*2 c7+7*2 cM+5*2 cm+4*2 cm+2*2 c7+7*2
+
+v1: ma mb
+v2: bA bB
+v3: cA cB

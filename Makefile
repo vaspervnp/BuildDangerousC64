@@ -15,7 +15,7 @@ BUILDINGS := sunnyvale test gallery mall hotel hospital hardknock skyscraper
 CAMPAIGN  := sunnyvale mall hotel hospital hardknock skyscraper
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 GFX_IN    := $(wildcard assets/gfx/*.png)
-GEN    := $(B)/gfx.asm $(B)/strings.asm $(B)/room_outdoor.asm $(B)/title.asm \
+GEN    := $(B)/gfx.asm $(B)/music.asm $(B)/strings.asm $(B)/room_outdoor.asm $(B)/title.asm \
           $(BUILDINGS:%=$(B)/bld_%.asm)
 SRC    := $(wildcard src/*.asm src/*.inc)
 PRG    := $(B)/bd.prg
@@ -30,6 +30,9 @@ $(B):
 
 $(B)/gfx.asm: $(GFX_IN) tools/c64gfx.py | $(B)
 	$(PY) tools/c64gfx.py gfx $@
+
+$(B)/music.asm: $(wildcard music/*.txt) tools/mkmusic64.py | $(B)
+	$(PY) tools/mkmusic64.py
 
 $(B)/strings.asm: assets/text/strings.txt tools/c64gfx.py | $(B)
 	$(PY) tools/c64gfx.py text $< $@

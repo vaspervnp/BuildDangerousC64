@@ -14,6 +14,7 @@
 ;   SC_TILE  x, row, tile
 ;   SC_CHEER times (even) - every visible townsperson flips to the other frame of its pair
 ;   SC_SFX   voice (0/1), .word effect
+;   SC_TUNE  TUNE_* (music: the fanfare, the sad trombone)
 
 SC_END          = 0
 SC_WAIT         = 1
@@ -25,6 +26,7 @@ SC_WALK         = 6
 SC_TILE         = 7
 SC_CHEER        = 8
 SC_SFX          = 9
+SC_TUNE         = 10
 
 SAY_WELCOME     = $fe               ; the building's own welcome line
 NOBODY          = $ff
@@ -108,8 +110,7 @@ outro_win
         .byte SC_TILE, DOOR_X+1, DOOR_ROW, TILE_RIBBON_CUT
         .byte SC_WAIT, 20
         .byte SC_SAY, NOBODY, STR_OUTRO_WIN2, 0
-        .byte SC_SFX, 0
-        .word sfx_fanfare
+        .byte SC_TUNE, TUNE_FANFARE
         .byte SC_SFX, 1
         .word sfx_crowd
         .byte SC_CHEER, 10
@@ -122,8 +123,7 @@ outro_delay
         .byte SC_WALK, ACT_THANOS, DOOR_X-3, 4
         .byte SC_SAY, NOBODY, STR_OUTRO_DELAY1, 30
         .byte SC_FRAME, ACT_OWNER, AF_OWNER_SHRUG
-        .byte SC_SFX, 0
-        .word sfx_trombone
+        .byte SC_TUNE, TUNE_TROMBONE
         .byte SC_SAY, NOBODY, STR_OUTRO_DELAY2, 40
         .byte SC_END
 
@@ -154,8 +154,7 @@ outro_noenergy                      ; thrown out of his own inspection, then as 
         .byte SC_HIDE, ACT_CROWD+1
         .byte SC_WALK, ACT_CROWD, DOOR_X, 2
         .byte SC_HIDE, ACT_CROWD
-        .byte SC_SFX, 0
-        .word sfx_trombone
+        .byte SC_TUNE, TUNE_TROMBONE
         .byte SC_SAY, NOBODY, STR_OUTRO_LATE2, 40
         .byte SC_END
 
@@ -178,8 +177,7 @@ outro_ribbon                        ; time's up: the owner opens anyway, Thanos 
         .byte SC_HIDE, ACT_CROWD+1
         .byte SC_WALK, ACT_CROWD, DOOR_X, 2
         .byte SC_HIDE, ACT_CROWD
-        .byte SC_SFX, 0
-        .word sfx_trombone
+        .byte SC_TUNE, TUNE_TROMBONE
         .byte SC_SAY, NOBODY, STR_OUTRO_LATE2, 40
         .byte SC_END
 
@@ -254,9 +252,9 @@ _mode   lda scene_mode
         rts                         ; to the handler
 
 scene_cmd_lo    .byte <cmd_wait-1, <cmd_say-1, <cmd_show-1, <cmd_hide-1, <cmd_frame-1
-                .byte <cmd_walk-1, <cmd_tile-1, <cmd_cheer-1, <cmd_sfx-1
+                .byte <cmd_walk-1, <cmd_tile-1, <cmd_cheer-1, <cmd_sfx-1, <cmd_tune-1
 scene_cmd_hi    .byte >cmd_wait-1, >cmd_say-1, >cmd_show-1, >cmd_hide-1, >cmd_frame-1
-                .byte >cmd_walk-1, >cmd_tile-1, >cmd_cheer-1, >cmd_sfx-1
+                .byte >cmd_walk-1, >cmd_tile-1, >cmd_cheer-1, >cmd_sfx-1, >cmd_tune-1
 
 ; Handlers get ptr = operands (Y = 0), must leave scene_ptr past them (scene_next: Y
 ; past them) and return carry clear.
@@ -356,6 +354,12 @@ cmd_sfx
 +       jsr sfx_play_b
         clc
         rts
+
+cmd_tune
+        lda (ptr),y
+        iny
+        sta snd_want
+        jmp scene_next
 
 cmd_show
         lda (ptr),y

@@ -73,6 +73,14 @@ start
         sta rnd_seed+1
         jsr video_init
         jsr sound_init
+        lda #TUNE_NONE                  ; no music yet, and on
+        sta snd_want
+        sta snd_tune
+        lda #1
+        sta ch_stop
+        sta ch_stop+1
+        sta ch_stop+2
+        sta mus_on
         lda #LANG_EN                    ; English until L is pressed in the menu
         sta lang
         sta keys
@@ -83,6 +91,7 @@ start
 main_loop
         jsr wait_vbl
         jsr input_read
+        jsr music_key
         jsr sound_update
         jsr rand                        ; keep the generator moving: player timing seeds it
         lda game_state
@@ -156,11 +165,13 @@ test_jf         .byte 0                 ; joystick fires held: bit 0 fire 1, bit
         .include "hints.asm"
         .include "sense.asm"
         .include "blackout.asm"
+        .include "music.asm"
 code_end
 
 ; --- data ---------------------------------------------------------------------
         .include "../build/strings.asm"
         .include "../build/gfx.asm"
+        .include "../build/music.asm"
 ; Generated from assets/buildings/*.txt. Room data stays in RAM: hazard states are
 ; written into it.
         .include "../build/bld_sunnyvale.asm"

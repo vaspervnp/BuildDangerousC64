@@ -1,0 +1,29 @@
+# Sunny Vale Apartments: a whistled tune in F, bouncy and suburban.
+# tune: sunnyvale
+# quarter: 24
+# loop: yes
+
+pat ma: @whistle C5/8 F5/8 A5/8 F5/8 C6/4 A5/4 | Bb5/8 A5/8 G5/8 F5/8 D5/2 |
+        E5/8 G5/8 C6/8 Bb5/8 A5/8 G5/8 E5/4 | F5/4 A5/4 F5/2 |
+        D5/8 F5/8 A5/8 D6/8 C6/4 A5/4 | Bb5/8 D6/8 C6/8 Bb5/8 A5/4 F5/4 |
+        G5/8 A5/8 Bb5/8 G5/8 E5/8 G5/8 C5/4 | F5/4. G5/8 F5/2
+pat mb: @lead D6/4 C6/8 Bb5/8 A5/4 Bb5/4 | C6/4 A5/8 F5/8 C5/2 |
+        E5/8 F5/8 G5/8 A5/8 Bb5/4 G5/4 | A5/4 C6/4 F5/2 |
+        D6/4 C6/8 Bb5/8 A5/4 Bb5/4 | C6/8 D6/8 C6/8 A5/8 F5/2 |
+        G5/8 A5/8 Bb5/8 C6/8 E5/4 G5/4 | F5/2 r/4 C5/4
+
+# bass: oom-pah, root and fifth, half a bar
+pat bh: @bass C2/8 r/8 G2/8 r/8
+seq bA: bh+5*2 bh+10*2 bh*2 bh+5*2 bh+2*2 bh+10*2 bh*2 bh+5*2
+seq bB: bh+10*2 bh+5*2 bh*2 bh+5*2 bh+10*2 bh+5*2 bh*2 bh+5*2
+
+pat dM: @kick C3/8 @arpM C4/8 @snare C3/8 @arpM C4/8
+pat dm: @kick C3/8 @arpm C4/8 @snare C3/8 @arpm C4/8
+pat d7: @kick C3/8 @arp7 C4/8 @snare C3/8 @arp7 C4/8
+pat dF: @kick C3/8 @snare C3/16 C3/16 C3/8 C3/16 C3/16
+seq dA: dM+5*2 dM+10*2 d7*2 dM+5*2 dm+2*2 dM+10*2 d7*2 dM+5 dF
+seq dB: dM+10*2 dM+5*2 d7*2 dM+5*2 dM+10*2 dM+5*2 d7*2 dM+5 dF
+
+v1: ma mb
+v2: bA bB
+v3: dA dB

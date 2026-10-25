@@ -47,6 +47,7 @@ sound_init
         sta sid_vol
         sta sid_vol+1
         sta sid_vol+2
+        sta sid_own                 ; every voice the music's
         lda #$08                    ; pulse width 50%
         sta SID+3
         sta SID+7+3
@@ -54,9 +55,14 @@ sound_init
         sta SID_VOLUME
         ; fall through: write the silent state
 
-; Write both voices to the SID.
+; Write both voices to the SID. With the music playing (mus_live) the effects share
+; voice 3, voice 0's first; with it silent, voice 0's tone has SID voice 1, voice 1's
+; voice 2 and the noise (voice 0's first) voice 3, as the CPC's AY had them.
 sound_write
-        ldx #0                      ; voice 0 -> SID voice 1
+        lda mus_live
+        beq +
+        jmp _shared
++       ldx #0                      ; voice 0 -> SID voice 1
         ldy #0
         jsr _tone
         ldx #V_SIZE                 ; voice 1 -> SID voice 2
@@ -69,9 +75,7 @@ sound_write
         lda snd_voice1+V_NOISE
 +       tay
         lda noise_freq,y
-        sta SID+14+1
-        lda #0
-        sta SID+14
+        sta tmp4
         lda snd_voice0+V_NOISE,x
         beq +
         lda snd_voice0+V_VOL,x
@@ -79,7 +83,13 @@ sound_write
         lda vol_level,y
         ldx #2
         ldy #WAVE_NOISE
-        jmp sid_level
+        jsr sid_level
+        bcc +
+        lda tmp4
+        sta SID+14+1
+        lda #0
+        sta SID+14
++       rts
 ; X = voice offset, Y = SID register offset
 _tone   sty tmp3
         lda snd_voice0+V_PERIOD,x
@@ -94,11 +104,6 @@ _tone   sty tmp3
         jsr period_freq
         pla
         tax
-        ldy tmp3
-        lda div_q
-        sta SID,y
-        lda div_q+1
-        sta SID+1,y
         ldy snd_voice0+V_VOL,x
         lda vol_level,y
         bne +
@@ -106,44 +111,126 @@ _silent lda #0
 +       ldy tmp3
         ldx sid_index,y
         ldy #WAVE_PULSE
-        ; fall through
+        jsr sid_level
+        bcc +
+        ldy tmp3
+        lda div_q
+        sta SID,y
+        lda div_q+1
+        sta SID+1,y
++       rts
 
-; Sets SID voice X (0-2) to sustain level A (0 = off), waveform Y.
-sid_level
+; the music playing: voices 1 and 2 are the music's; voice 3 the effects'
+_shared lda #0
+        ldx #0
+        jsr sid_level
+        lda #0
+        ldx #1
+        jsr sid_level
+        ldx #0                      ; voice 0 if it sounds, else voice 1
+        jsr _sounds
+        bne +
+        ldx #V_SIZE
+        jsr _sounds
+        beq _quiet
++       lda snd_voice0+V_NOISE,x
+        beq _ptone
+        tay                         ; the noise (alone: the SID can't mix it with a tone)
+        lda noise_freq,y
         sta tmp4
+        ldy snd_voice0+V_VOL,x
+        lda vol_level,y
+        ldx #2
+        ldy #WAVE_NOISE
+        jsr sid_level
+        bcc +
+        lda tmp4
+        sta SID+14+1
+        lda #0
+        sta SID+14
++       rts
+_ptone  lda snd_voice0+V_PERIOD,x
+        sta div_d
+        lda snd_voice0+V_PERIOD+1,x
+        sta div_d+1
+        txa
+        pha
+        jsr period_freq
+        pla
+        tax
+        ldy snd_voice0+V_VOL,x
+        lda vol_level,y
+        ldx #2
+        ldy #WAVE_PULSE
+        jsr sid_level
+        bcc +
+        lda div_q
+        sta SID+14
+        lda div_q+1
+        sta SID+14+1
++       rts
+_quiet  lda #0
+        ldx #2
+        jmp sid_level
+; X = voice offset. Z clear if it sounds: a volume, and a tone or the noise.
+_sounds lda snd_voice0+V_VOL,x
+        beq +
+        lda snd_voice0+V_PERIOD,x
+        ora snd_voice0+V_PERIOD+1,x
+        ora snd_voice0+V_NOISE,x
++       rts
+
+; Sets SID voice X (0-2) to sustain level A (0 = off: the voice back to the music),
+; waveform Y. Out: carry set if the effect has the voice (write its frequency).
+sid_level
+        sta snd_lvl
         sty tmp2
         lda sid_reg,x
         tay
-        lda tmp4
+        lda snd_lvl
         bne _on
-        lda tmp2                    ; off: the gate down (a quick release)
+        lda sid_own                 ; off: the gate down, the voice to the music
+        and spr_bits,x
+        beq +
+        lda tmp2
         sta SID+4,y
-        lda #0
+        lda sid_own
+        eor spr_bits,x
+        sta sid_own
++       lda #0
         sta sid_gate,x
         sta sid_vol,x
+        clc
         rts
-_on     asl a
+_on     lda sid_own                 ; the voice is the effect's from now
+        ora spr_bits,x
+        sta sid_own
+        lda snd_lvl
+        asl a
         asl a
         asl a
         asl a
         sta SID+6,y                 ; sustain level, release 0
         lda #0
         sta SID+5,y                 ; attack 0, decay 0
+        sta SID+2,y                 ; pulse width 50%
+        lda #8
+        sta SID+3,y
         lda sid_gate,x
         beq _gate
-        lda tmp4                    ; louder than before: the envelope has to start again
+        lda snd_lvl                  ; louder than before: the envelope has to start again
         cmp sid_vol,x
         bcc _keep
         beq _keep
-        lda tmp2
+_gate   lda tmp2                    ; the gate down and up: a new note
         sta SID+4,y
-_gate   lda tmp2
         ora #1
         sta SID+4,y
         lda #1
         sta sid_gate,x
-_keep   lda tmp4
+_keep   lda snd_lvl
         sta sid_vol,x
+        sec
         rts
 
 sid_reg         .byte 0, 7, 14
@@ -508,28 +595,6 @@ sfx_snip
         .byte 3, <0, >0, $00, 0, $00
         .byte 2, <0, >0, $00, 1, $0c
         .byte 0
-sfx_fanfare
-        .byte 7, <119, >119, $00, 0, $0c
-        .byte 7, <95, >95, $00, 0, $0c
-        .byte 7, <80, >80, $00, 0, $0c
-        .byte 14, <60, >60, $00, 0, $1d
-        .byte 6, <80, >80, $00, 0, $0c
-        .byte 30, <60, >60, $00, 0, $3d
-        .byte 0
-sfx_trombone
-        .byte 14, <319, >319, $01, 0, $0c   ; wah
-        .byte 3, <0, >0, $00, 0, $00
-        .byte 14, <338, >338, $01, 0, $0c   ; wah
-        .byte 3, <0, >0, $00, 0, $00
-        .byte 14, <358, >358, $01, 0, $0c   ; wah
-        .byte 3, <0, >0, $00, 0, $00
-        .byte 5, <379, >379, $02, 0, $0c    ; waaa-a-a-ah
-        .byte 5, <389, >389, $fe, 0, $0c
-        .byte 5, <379, >379, $02, 0, $0b
-        .byte 5, <389, >389, $fe, 0, $0b
-        .byte 5, <379, >379, $02, 0, $0a
-        .byte 20, <389, >389, $01, 0, $2a
-        .byte 0
 sfx_thud
         .byte 8, <0, >0, $00, 26, $1f
         .byte 0
@@ -572,16 +637,4 @@ sfx_hangup
         .byte 2, <0, >0, $00, 1, $0c      ; click
         .byte 4, <0, >0, $00, 0, $00
         .byte 2, <0, >0, $00, 1, $0a
-        .byte 0
-sfx_jingle
-        .byte 6, <159, >159, $00, 0, $0c    ; G4
-        .byte 6, <119, >119, $00, 0, $0c    ; C5
-        .byte 6, <95, >95, $00, 0, $0c     ; E5
-        .byte 12, <80, >80, $00, 0, $1c    ; G5
-        .byte 6, <95, >95, $00, 0, $0b     ; E5
-        .byte 24, <80, >80, $00, 0, $2c    ; G5
-        .byte 6, <0, >0, $00, 0, $00
-        .byte 4, <142, >142, $00, 0, $0a    ; A4 - oops
-        .byte 4, <150, >150, $00, 0, $09
-        .byte 16, <159, >159, $01, 0, $29   ; G4 sagging
         .byte 0

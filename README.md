@@ -42,6 +42,7 @@ wind back a little and PLAY.
 | Pause | RUN/STOP | Fire + Fire 2 together |
 | Leave (at the exit door) | Up | Up |
 | Language (title) | L | — |
+| Music on / off (any time) | N or F1 | — |
 | Start / skip a scene / continue | SPACE | Fire |
 
 ## The game
@@ -73,10 +74,21 @@ called as often), so the CPC's test scripts run on the C64 build unchanged and p
   Where the CPC redrew the background under a sprite, the C64 just moves the sprite.
 - **Text is hires characters** (the font is 56 glyphs, Latin and Greek capitals); the
   double-size words of the endings are made into characters as they are printed.
-- **Sound: the CPC's effects on the SID** (`src/sound.asm`). The same step lists (AY tone
+- **Music, written for the SID** (`music/*.txt`, compiled by `tools/mkmusic64.py`, played
+  by `src/music.asm` from the frame interrupt: the player of the C64 Vrouves). The CPC had
+  only jingles; the C64 has a title tune, a theme for every building - a whistled tune for
+  Sunny Vale, bossa muzak in the Mall, a lounge waltz in the Grand Hotel, an uneasy organ
+  over a heart monitor in the Hospital, hard rock in Hard Knock, brass for the Skyscraper
+  finale - a fanfare and a sad trombone for the outdoor endings, a funeral march for the
+  game over and the title's march in triumph for the ending. Three voices: melody, bass
+  through the filter, drums and arpeggio chords. N or F1 turns it off and on; it is quiet
+  in the outdoor scenes (the crowd, the speeches), while paused, and in a blackout (the
+  power is off). Which building plays which tune: `music <name>` in `assets/buildings/*.txt`.
+- **Sound effects: the CPC's, on the SID** (`src/sound.asm`). With the music playing they
+  borrow voice 3 while they sound (the drums and chords), with it off they have all three
+  voices, as on the CPC. The same step lists (AY tone
   periods, noise, volumes, slides and decays), turned into SID registers as they are
-  written: two pulse voices, the third voice for the noise, the AY's volume steps as
-  envelope sustain levels.
+  written; the AY's volume steps become envelope sustain levels.
 - **The screen shake** of the vignettes is the vertical scroll; the background flashes are
   $d021.
 
@@ -106,7 +118,8 @@ when `test_mode` is set), counts passes of the main loop, checks variables by na
 screenshots to `build/shots/`. 22 scripts, about 800 checks plus the planned clean runs
 through all six buildings (`tests/route_*.txt`, from `tools/route.py`). `python3
 tests/media.py` loads the disk and the tape like a user would and checks that the title
-comes up.
+comes up. `python3 tools/render_music.py` records every tune from VICE to
+`build/music/*.wav`.
 
 | Path | Contents |
 |---|---|
@@ -116,4 +129,5 @@ comes up.
 | `tools/c64gfx.py` | Pictures → characters, overlays and sprites; buildings, rooms, texts → asm. |
 | `tools/c64run.py` | The test runner. |
 | `tools/route.py` | The CPC's route planner (clean runs as test scripts). |
+| `music/`, `tools/mkmusic64.py`, `src/music.asm` | The SID music (from the C64 Vrouves' player). |
 | `tools/mktap.py`, `src/tapeboot.asm`, `src/tape.asm` | The cassette (from the C64 Vrouves). |

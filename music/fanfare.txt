@@ -1,0 +1,12 @@
+# The ribbon is cut: a short brass fanfare in C.
+# tune: fanfare
+# quarter: 20
+# loop: no
+
+pat m: @brass G4/8 C5/8 E5/8 G5/8 r/8 E5/8 G5/4 | C6/2 r/2
+pat b: @sbass C3/4 r/4 G2/4 G2/4 | C2/2 r/2
+pat d: @kick C3/4 @snare C3/4 @kick C3/4 @snare C3/8 C3/8 | @crash C3/2 r/2
+
+v1: m
+v2: b
+v3: d

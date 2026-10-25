@@ -1,0 +1,33 @@
+# Title tune: a jaunty construction-site march in C, deadpan: the last bar
+# lands on a wrong note (the CPC's title jingle did the same).
+# tune: title
+# quarter: 24
+# loop: yes
+
+# --- melody (voice 1) ---
+pat rest1: r/2 r/2
+pat ma: @lead E5/8 G5/8 C6/4 G5/8 E5/8 C5/4 | A4/8 C5/8 E5/4 D5/8 C5/8 A4/4 |
+        F4/8 A4/8 C5/8 F5/8 E5/4 D5/4 | G4/8 B4/8 D5/8 G5/8 F5/2 |
+        E5/8 G5/8 C6/4 G5/8 E5/8 C5/4 | A4/8 C5/8 E5/4 A5/4 G5/4 |
+        F5/8 E5/8 D5/8 F5/8 E5/8 D5/8 B4/4 | C5/4 G4/4 C5/2
+pat mb: @saw A5/4. G5/8 F5/4 A5/4 | G5/4. E5/8 C5/2 |
+        F5/8 E5/8 D5/8 E5/8 F5/4 A5/4 | G5/2 r/4 D5/4 |
+        A5/4. G5/8 F5/4 C6/4 | C6/8 B5/8 A5/8 G5/8 E5/4 C5/4 |
+        D5/8 E5/8 F5/8 G5/8 A5/4 B5/4 | C6/4 r/8 G5/8 C6/4 Ab5/8 G5/8
+
+# --- bass (voice 2): half a bar, root and fifth, in C (transposed) ---
+pat bh: @sbass C2/8. r/16 G2/8. r/16
+seq bA: bh*2 bh+9*2 bh+5*2 bh+7*2 bh*2 bh+9*2 bh+2 bh+7 bh*2
+seq bB: bh+5*2 bh*2 bh+2*2 bh+7*2 bh+5*2 bh*2 bh+7*2 bh*2
+
+# --- drums and chords (voice 3): half a bar, the chord on C4 (transposed) ---
+pat dM: @kick C3/8 @arpM C4/8 @snare C3/8 @arpM C4/8
+pat dm: @kick C3/8 @arpm C4/8 @snare C3/8 @arpm C4/8
+pat dH: @kick C3/8 @hat C3/8 @snare C3/8 @hat C3/8
+pat dF: @kick C3/8 @snare C3/16 C3/16 C3/8 C3/16 C3/16
+seq dA: dM*2 dm+9*2 dM+5*2 dM+7*2 dM*2 dm+9*2 dm+2 dM+7 dM dF
+seq dB: dM+5*2 dM*2 dm+2*2 dM+7*2 dM+5*2 dM*2 dM+7*2 dM dF
+
+v1: rest1 > ma mb
+v2: bh bh > bA bB
+v3: dH dF > dA dB

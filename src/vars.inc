@@ -32,6 +32,8 @@ hf_cnt          .byte ?         ; hazard_find's own
 rr_cnt          .byte ?         ; rows_restore's own
 frame_ctr       .byte ?         ; counted by the frame interrupt
 irq_msb         .byte ?         ; the frame interrupt's own
+snd_ptr         .word ?         ; music.asm (in the interrupt)
+ord_ptr         .word ?
 
 keys            .byte ?
 keys_new        .byte ?         ; pressed this frame, not the previous one
@@ -70,6 +72,8 @@ kb_rows         .fill 8         ; the keyboard matrix, a byte per column select
 joy_wait        .byte ?         ; frames one joystick fire has been held
 joy_last        .byte ?         ; which: KEY_FIRE or KEY_MARK
 joy_lock        .byte ?         ; both were down: nothing until both are up
+mus_key         .byte ?         ; N or F1 held last frame
+mus_key_new     .byte ?         ; ... pressed: music_key toggles the music
 pot_ok          .byte ?         ; POT X has read high: a second fire button can be read
 
 camp_ptr        .word ?
@@ -122,6 +126,7 @@ cur_room        .byte ?
 cur_exits       .fill 4         ; left, right, up, down (NO_EXIT = none)
 miss_tally      .byte ?
 wall_colour     .byte ?         ; the building's ($d022)
+bld_tune        .byte ?         ; its theme (TUNE_*)
 
 scene_ptr       .word ?
 scene_wait      .byte ?
@@ -141,6 +146,7 @@ snd_voice1      .fill V_SIZE
 snd_babble      .fill 7
 sid_gate        .fill 3         ; the gate state last written per SID voice
 sid_vol         .fill 3
+snd_lvl         .byte ?         ; sid_level's
 bld_calls       .fill 6
 bld_elapsed     .word ?
 call_next       .byte ?

@@ -113,6 +113,7 @@ irq_frame
         sta VIC_SPR_XMSB
         lda spr_ena
         sta VIC_SPR_ENA
+        jsr music_tick
         pla
         tay
         pla

@@ -13,7 +13,7 @@ poke workers_enabled 0            ; no workers either (tests/workers.txt)
 pokew boot_campaign campaign_single   ; Sunny Vale alone: the campaign would go on to the mall
 run 5                           ; title screen
 expect game_state 4
-psgon 8                         ; the title jingle
+expect snd_tune 0                ; the title tune (TUNE_TITLE)
 shot sv_title
 run 1 fire
 run 5                           ; the outdoor intro

@@ -1,0 +1,59 @@
+; The music (src/music.asm): the title tune, silence for the outdoor scenes, the
+; building's theme inside; N / F1 (here: poke mus_key_new) turns it off and on, pause
+; and a blackout silence it, and the effects borrow voice 3 while it plays.
+; Tunes: 0 title, 1 sunnyvale, 2 mall ... (build/music.asm); $ff none.
+
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+pokew campaign_single+1 bld_sunnyvale
+pokew boot_campaign campaign_single
+run 5
+expect snd_tune 0                       ; the title tune
+expect mus_live 1
+run 1 fire                              ; start: the outdoor intro is the crowd's
+run 3
+expect snd_tune #ff
+expect mus_live 0
+run 1 fire                              ; skip it: inside, Sunny Vale's theme
+until game_state 0 -
+run 3
+expect snd_tune 1
+expect mus_live 1
+expect spr_ena 1                        ; only Thanos: the crowd stayed outside
+
+poke mus_key_new 1                      ; N: off
+run 2
+expect mus_on 0
+expect mus_live 0
+shot music_off
+poke mus_key_new 1                      ; N: on again
+run 2
+expect mus_on 1
+expect mus_live 1
+
+run 1 esc                               ; paused: quiet
+run 2
+expect paused 1
+expect mus_live 0
+run 1 esc
+run 2
+expect paused 0
+expect mus_live 1
+
+goto 0 11 21 right                      ; a trap: its sound takes voice 3
+run 1 fire
+run 2
+expect pl_state 1
+expect sid_own 4
+until pl_state 0 - 300
+run 60
+expect sid_own 0                        ; and gives it back
+expect mus_live 1
+
+poke blackout 1                         ; the power goes: so does the music
+run 2
+expect mus_live 0
+poke blackout 0
+run 2
+expect mus_live 1

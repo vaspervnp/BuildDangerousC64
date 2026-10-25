@@ -1,0 +1,19 @@
+# The Grand Hotel: a lounge waltz in Bb - vibraphone, double bass, brushed chords.
+# tune: hotel
+# quarter: 20
+# loop: yes
+
+pat ma: @vibes D5/2 F5/4 | Bb5/2. | Eb5/2 G5/4 | F5/2. |
+        D5/4 F5/4 Bb5/4 | D6/2 C6/4 | Bb5/4 A5/4 C6/4 | Bb5/2. |
+        G5/2 Bb5/4 | F5/2 D5/4 | E5/4 G5/4 Bb5/4 | A5/2. |
+        G5/4 Bb5/4 Eb6/4 | D6/2 F5/4 | A5/4 C6/4 Eb6/4 | D6/2.
+
+# oom-pah-pah: the bass on one, the chord on two and three (a bar of 3/4)
+pat wb: @dbass C2/2 G2/4
+pat wM: @hat C3/4 @arpM C4/4 C4/4
+pat wm: @hat C3/4 @arpm C4/4 C4/4
+pat w7: @hat C3/4 @arp7 C4/4 C4/4
+
+v1: ma
+v2: wb+10 wb+7 wb wb+5 wb+10 wb+7 wb wb+10 wb+3 wb+10 wb wb+5 wb+3 wb+10 wb+5 wb+10
+v3: wM+10 wm+7 wm wM+5 wM+10 wm+7 w7+5 wM+10 wM+3 wM+10 w7 wM+5 wM+3 wM+10 w7+5 wM+10

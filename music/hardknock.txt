@@ -1,0 +1,20 @@
+# Hard Knock Hotel & Casino: hard rock in E minor - a distorted riff, a
+# screaming guitar solo, a saw bass and the full kit.
+# tune: hardknock
+# quarter: 20
+# loop: yes
+
+pat riff: @dist E4/8 E4/8 G4/8 E4/8 A4/8 E4/8 Bb4/8 A4/8 | E4/8 E4/8 G4/8 E4/8 D4/4 B3/4
+pat solo: @glead B5/8 A5/8 G5/8 E5/8 G5/4 A5/4 | B5/4. D6/8 B5/2 |
+          A5/8 G5/8 E5/8 D5/8 E5/4 G5/4 | E5/2. r/4 |
+          E6/4 D6/8 B5/8 D6/4 B5/4 | A5/8 B5/8 A5/8 G5/8 E5/2 |
+          G5/8 A5/8 B5/8 D6/8 E6/4 D6/4 | E6/2. r/4
+
+pat rb: @rbass E2/8 E2/8 E2/8 E2/8 E2/8 E2/8 E2/8 E2/8
+
+pat rk: @kick C3/8 @hat C3/8 @snare C3/8 @hat C3/8 @kick C3/8 C3/8 @snare C3/8 @hat C3/8
+pat rf: @snare C3/16 C3/16 C3/16 C3/16 C3/16 C3/16 C3/16 C3/16 @kick C3/4 @crash C3/4
+
+v1: riff riff riff+5 riff solo
+v2: rb*4 rb+5*2 rb*2 rb rb+3 rb+5 rb rb rb+3 rb+5 rb
+v3: rk*7 rf rk*7 rf

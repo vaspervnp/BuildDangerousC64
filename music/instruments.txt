@@ -1,0 +1,58 @@
+# SID instruments (tools/mkmusic64.py explains the fields).
+#
+# The tunes' voices: 1 the melody, 2 the bass (often through the filter),
+# 3 drums and chords. In a building the sound effects take voice 3 while they
+# play; with the music off they have all three.
+
+# --- melodies ---
+# a pulse with a slow sweep, vibrato on the long notes
+lead:    ad=08 sr=a9 pw=400 pws=+20 vib=10,4,3 wave=pulse:0
+# a saw, brighter
+saw:     ad=0a sr=a9 vib=12,4,3 wave=saw:0
+# brass: a saw that bites (a tick of noise-free pulse an octave up), vibrato late
+brass:   ad=26 sr=a9 pw=300 vib=14,4,3 wave=pulse:12,saw:0
+# a whistle: triangle, a quick vibrato (Sunny Vale)
+whistle: ad=15 sr=b8 vib=8,3,4 wave=tri:0
+# an electric piano: triangle and a thin pulse a tick, dying (the mall's muzak)
+epiano:  ad=09 sr=48 pw=300 wave=pulse:12,tri:0
+# a vibraphone: triangle with a slow, deep vibrato (the hotel lounge)
+vibes:   ad=0a sr=58 vib=4,6,2 wave=tri:0
+# a clean organ: pulse 50%, no sweep (the hospital chapel)
+organ:   ad=22 sr=c8 pw=800 wave=pulse:0
+# a distorted guitar: a power chord as a fast arpeggio of root, fifth, octave
+dist:    ad=08 sr=c9 pw=200 pws=+40 wave=pulse:0,pulse:7,pulse:12,@0
+# a guitar lead: saw with a wide vibrato (Hard Knock)
+glead:   ad=08 sr=ba vib=6,3,2 wave=saw:12,saw:0
+# a trombone: saw, slow attack, a wide wah of a vibrato
+bone:    ad=48 sr=a8 vib=6,6,1 wave=saw:0
+
+# --- bass ---
+# pulse through the low-pass, the filter closing on every note
+bass:    ad=06 sr=80 pw=800 pws=+30 flt=a0,-6,c wave=pulse:0
+# softer, the filter closing slowly
+sbass:   ad=09 sr=a8 pw=600 pws=+18 flt=70,-1,8 wave=pulse:0
+# a plucked triangle bass (the lounge's double bass)
+dbass:   ad=0a sr=00 wave=tri:12,tri:0
+# a rock bass: saw, the filter snapping shut
+rbass:   ad=05 sr=a0 flt=c0,-10,f wave=saw:0
+
+# --- drums: absolute notes, so a transposed pattern does not change them ---
+kick:    ad=05 sr=00 pw=800 wave=pulse:C5,pulse:G4,pulse:C4,pulse:G3,tri:D3,tri:A2,tri:F2
+snare:   ad=06 sr=00 pw=800 wave=noise:A6,pulse:D4,noise:F6,noise:E6,noise:D6,noise:C6
+hat:     ad=02 sr=00 wave=noise:A7
+# a rim click (the bossa)
+rim:     ad=01 sr=00 wave=noise:C7,tri:G5
+# the heart monitor's beep (hospital): a pure tone, short
+beep:    ad=00 sr=00 wave=tri:0
+# a cymbal crash
+crash:   ad=0a sr=00 wave=noise:A7
+
+# --- chords: a fast arpeggio (one note a tick) ---
+arpM:    ad=05 sr=40 pw=500 pws=+30 wave=pulse:0,pulse:4,pulse:7,@0
+arpm:    ad=05 sr=40 pw=500 pws=+30 wave=pulse:0,pulse:3,pulse:7,@0
+arp7:    ad=05 sr=40 pw=500 pws=+30 wave=pulse:0,pulse:4,pulse:7,pulse:10,@0
+arpM7:   ad=05 sr=40 pw=500 pws=+30 wave=pulse:0,pulse:4,pulse:7,pulse:11,@0
+arpm7:   ad=05 sr=40 pw=500 pws=+30 wave=pulse:0,pulse:3,pulse:7,pulse:10,@0
+# a held chord pad, slower (one note every two ticks)
+padM:    ad=48 sr=a8 pw=600 pws=+10 wave=pulse:0,pulse:0,pulse:4,pulse:4,pulse:7,pulse:7,@0
+padm:    ad=48 sr=a8 pw=600 pws=+10 wave=pulse:0,pulse:0,pulse:3,pulse:3,pulse:7,pulse:7,@0

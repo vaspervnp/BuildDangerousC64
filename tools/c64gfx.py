@@ -380,7 +380,7 @@ def parse_building(src):
     """See the CPC version's tools/cpcgfx.py: the same building files."""
     rooms, links, start = [], {}, None
     clock, misses_ok, sign, welcome, palette = 300, 2, None, None, 'skyblue'
-    calls = 2
+    calls, music = 2, 'sunnyvale'
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
         if not parts:
@@ -404,6 +404,8 @@ def parse_building(src):
             palette = parts[1]
         elif parts[0] == 'calls' and len(parts) == 2 and parts[1] in '123':
             calls = int(parts[1])
+        elif parts[0] == 'music' and len(parts) == 2 and parts[1].isidentifier():
+            music = parts[1]                # music/<name>.txt: the theme played inside
         elif parts[0] in ('sign', 'welcome') and len(parts) == 2:
             if parts[0] == 'sign':
                 sign = parts[1]
@@ -448,7 +450,8 @@ def parse_building(src):
                 if not below and not flights:
                     sys.exit(f"{src}: {a} up={b} needs a ladder or a flight of stairs between them")
     return dict(rooms=rooms, links=links, start=start, clock=clock, misses_ok=misses_ok,
-                sign=sign, welcome=welcome, palette=palette, calls=calls, loaded=loaded)
+                sign=sign, welcome=welcome, palette=palette, calls=calls, music=music,
+                loaded=loaded)
 
 
 def convert_building(src, dst, label):
@@ -463,7 +466,8 @@ def convert_building(src, dst, label):
            "   ; clock (BCD hi, lo), seconds per dial step, misses graded good",
            f"        .byte STR_{b['sign']}, STR_{b['welcome']}, {PALETTES[b['palette']]}"
            "   ; facade sign, owner's welcome; wall colour",
-           f"        .byte {b['calls']}   ; Tasha phones this many times"]
+           f"        .byte {b['calls']}   ; Tasha phones this many times",
+           f"        .byte TUNE_{b['music'].upper()}   ; its theme"]
     for i, r in enumerate(rooms):
         ex = [rooms.index(links[r][d]) if d in links[r] else NO_EXIT for d in DIRS]
         out.append(f"        .word {label}_{i}")

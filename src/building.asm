@@ -7,7 +7,8 @@
 ; Building data (generated from assets/buildings/*.txt by tools/c64gfx.py):
 ;   .byte room count, start room, start x, start row
 ;   .byte clock seconds (BCD hi, lo), seconds per dial step, Misses still graded "good"
-;   .byte STR_* facade sign, STR_* owner's welcome, wall colour, Tasha's calls
+;   .byte STR_* facade sign, STR_* owner's welcome, wall colour, Tasha's calls,
+;         TUNE_* its theme
 ;   per room: .word room data, .byte exit left, right, up, down (room index or NO_EXIT)
 
 MISS_COST       = 4             ; two hats; traps cost no energy, only time
@@ -64,6 +65,9 @@ building_start
         iny
         lda (ptr),y                 ; Tasha's calls: how many; phone_schedule picks when
         tax
+        iny
+        lda (ptr),y
+        sta bld_tune
         iny
         tya
         clc
@@ -183,6 +187,8 @@ _rts    rts
 room_change
         pha
         jsr palette_black
+        lda #0                      ; every sprite off: whoever is in the new room is
+        sta spr_ena                 ; placed again below (the crowd outside is not)
         pla
         jsr room_enter
         jsr caption_reset

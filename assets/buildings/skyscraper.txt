@@ -19,3 +19,4 @@ sign BLD_SKY_SIGN
 welcome BLD_SKY_WELCOME
 palette paleblue
 calls 3
+music skyscraper

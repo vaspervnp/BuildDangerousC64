@@ -1,0 +1,22 @@
+# Every building open and safe: the title's march again, in triumph - brass,
+# a held pad, the drums.
+# tune: ending
+# quarter: 20
+# loop: yes
+
+pat ma: @brass E5/8 G5/8 C6/4 G5/8 E5/8 C5/4 | A4/8 C5/8 E5/4 D5/8 C5/8 A4/4 |
+        F4/8 A4/8 C5/8 F5/8 E5/4 D5/4 | G4/8 B4/8 D5/8 G5/8 F5/2 |
+        E5/8 G5/8 C6/4 G5/8 E5/8 C5/4 | A4/8 C5/8 E5/4 A5/4 G5/4 |
+        F5/8 E5/8 D5/8 F5/8 E5/8 D5/8 B4/4 | C5/4 G4/4 C6/2
+
+pat bh: @bass C2/8 C3/8 G2/8 C3/8
+seq bA: bh*2 bh+9*2 bh+5*2 bh+7*2 bh*2 bh+9*2 bh+2 bh+7 bh*2
+
+pat dM: @kick C3/8 @arpM C4/8 @snare C3/8 @arpM C4/8
+pat dm: @kick C3/8 @arpm C4/8 @snare C3/8 @arpm C4/8
+pat dF: @kick C3/8 @snare C3/16 C3/16 C3/8 @crash C3/8
+seq dA: dM*2 dm+9*2 dM+5*2 dM+7*2 dM*2 dm+9*2 dm+2 dM+7 dM dF
+
+v1: ma
+v2: bA
+v3: dA

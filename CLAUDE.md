@@ -21,3 +21,8 @@ C64 does it (README.md, "On the C64").
   `python3 tests/media.py` checks that the disk and the tape boot to the title.
 - No loading pictures (the user asked): the disk is one PRG, the tape a boot file and the
   game.
+- Music: `music/*.txt` (format in `tools/mkmusic64.py`), played by `src/music.asm` from the
+  frame interrupt. The effects take voices through `sid_own` (sound.asm `sid_level`); the
+  music never writes an owned voice. N / F1 toggles it (`music_key`); M and both fires stay
+  sign-off and pause (the user's choice). `tools/render_music.py` records the tunes (VICE
+  real time, not warp: warp records silence).

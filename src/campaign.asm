@@ -29,9 +29,8 @@ campaign_single                 ; one building, poked in by generated route test
 
 ; ---------------------------------------------------------------- title
 title_show
-        lda #<sfx_jingle
-        ldx #>sfx_jingle
-        jsr sfx_play
+        lda #TUNE_TITLE
+        sta snd_want
 title_draw                      ; (L redraws it in the other language, without the jingle)
         lda #GS_TITLE
         sta game_state
@@ -82,6 +81,7 @@ title_lines             ; row, pen, STR_*
         .byte 19, PEN3, STR_TITLE_KEYS1
         .byte 20, PEN3, STR_TITLE_KEYS2
         .byte 21, PEN3, STR_TITLE_KEYS3
+        .byte 23, PEN2, STR_TITLE_MUSIC
         .byte 24, PEN1, STR_TITLE_CREDIT
 title_lines_end
 
@@ -172,9 +172,8 @@ _last   lda outcome
 ; ---------------------------------------------------------------- endings
 gameover_show
         jsr end_screen
-        lda #<sfx_trombone
-        ldx #>sfx_trombone
-        jsr sfx_play
+        lda #TUNE_GAMEOVER
+        sta snd_want
         lda #3
         sta row
         lda #PEN1
@@ -206,9 +205,8 @@ gameover_show
 
 ending_show
         jsr end_screen
-        lda #<sfx_fanfare
-        ldx #>sfx_fanfare
-        jsr sfx_play
+        lda #TUNE_ENDING
+        sta snd_want
         lda #3
         sta row
         lda #PEN1

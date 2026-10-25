@@ -153,3 +153,6 @@ BLACKOUT | Who turned off the lights?! | Ποιος έσβησε τα φώτα;!
 OWNER_REARM | Owner: That was decorative! | Ιδιοκτήτης: Ήταν διακοσμητικό!
 PAUSED | Paused. STOP or both fires to carry on. | Παύση. STOP ή Fire 1 και 2 για συνέχεια.
 PHONE_HINT | Up/down, then fire: | Πάνω/κάτω και fire:
+TITLE_MUSIC | N or F1: music on/off | N ή F1: μουσική ναι/όχι
+MUSIC_ON | Music on. | Μουσική: ναι.
+MUSIC_OFF | Music off. | Μουσική: όχι.

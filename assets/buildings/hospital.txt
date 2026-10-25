@@ -14,3 +14,4 @@ sign BLD_HOSP_SIGN
 welcome BLD_HOSP_WELCOME
 palette cyan
 calls 3
+music hospital
