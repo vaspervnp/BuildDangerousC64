@@ -2,6 +2,8 @@
 #   make            -> build/bd.d64 (disk) and build/bd.tap (tape)
 #   make run        -> x64sc with the disk autostarted
 #   make test       -> every tests/*.txt script, headless in VICE (tools/c64run.py)
+#   make shots      -> docs/img/*.png and docs/screenshots.png (the manuals' pictures)
+#   make manuals    -> docs/MANUAL.pdf, docs/MANUAL_GR.pdf
 #   make art        -> check the pictures (they are painted by tools/art/gen_c64_art.lua
 #                      in Aseprite)
 
@@ -70,10 +72,20 @@ test: $(PRG) $(ROUTES)
 art:
 	$(PY) tools/c64gfx.py check
 
+# The manuals' pictures (docs/img, docs/screenshots.png) from VICE, and the PDFs
+# (pip install markdown fpdf2; the DejaVu fonts).
+shots: $(PRG)
+	$(PY) tools/screenshots.py
+
+manuals: docs/MANUAL.pdf docs/MANUAL_GR.pdf
+
+docs/%.pdf: docs/%.md tools/mkmanual.py $(wildcard docs/img/*.png)
+	$(PY) tools/mkmanual.py $< $@
+
 run: $(B)/bd.d64
 	$(X64) -autostart $(B)/bd.d64
 
 clean:
 	rm -rf $(B)
 
-.PHONY: all test art run clean
+.PHONY: all test art shots manuals run clean

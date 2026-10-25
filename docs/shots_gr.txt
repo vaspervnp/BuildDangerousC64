@@ -1,0 +1,25 @@
+; Pictures for the Greek manual (tools/screenshots.py): the title, the owner's speech and
+; the first trap, in Greek.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+pokew campaign_single+1 bld_sunnyvale
+pokew boot_campaign campaign_single
+run 5
+run 1 lang                      ; Ελληνικά
+run 5
+shot title_gr
+run 1 fire
+run 3
+until scene_mode 1 - 100        ; the owner talks
+run 110
+shot intro_gr
+run 1 fire                      ; inside
+until game_state 0 -
+run 1
+goto 0 11 21 right              ; the first trap: the hint window
+run 3
+shot hint_gr
+run 1 fire
+run 30
+shot trap_gr

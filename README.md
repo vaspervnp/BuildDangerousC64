@@ -12,6 +12,11 @@ version's README and manual.
 
 Bilingual: **English (default) and Greek**, L on the title screen.
 
+**Player's manual:** [English](docs/MANUAL.md) ([PDF](docs/MANUAL.pdf)) ·
+[Ελληνικά](docs/MANUAL_GR.md) ([PDF](docs/MANUAL_GR.pdf))
+
+![Screenshots from VICE](docs/screenshots.png)
+
 ## Running
 
 ```bash
@@ -119,7 +124,10 @@ screenshots to `build/shots/`. 22 scripts, about 800 checks plus the planned cle
 through all six buildings (`tests/route_*.txt`, from `tools/route.py`). `python3
 tests/media.py` loads the disk and the tape like a user would and checks that the title
 comes up. `python3 tools/render_music.py` records every tune from VICE to
-`build/music/*.wav`.
+`build/music/*.wav`. `make shots` stages the manuals' scenes in VICE (the test scripts and
+`docs/shots_*.txt`, `tools/screenshots.py`) into `docs/img/`; `make manuals` turns
+`docs/MANUAL*.md` into PDFs (`tools/mkmanual.py`, the CPC version's; needs `markdown` and
+`fpdf2`).
 
 | Path | Contents |
 |---|---|
