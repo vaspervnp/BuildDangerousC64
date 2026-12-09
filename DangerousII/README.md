@@ -12,6 +12,9 @@ CPC version's (its README and manual).
 
 Bilingual: **English (default) and Greek**, L on the title screen.
 
+Manuals: [English](docs/MANUAL.md) ([PDF](docs/MANUAL.pdf)) and
+[Ελληνικά](docs/MANUAL_GR.md) ([PDF](docs/MANUAL_GR.pdf)), with screenshots from VICE.
+
 ## Running
 
 ```bash
@@ -92,6 +95,8 @@ Redrawn for the C64 in Aseprite (MCP): `tools/art/gen_c64_art.lua`, the contract
 ```bash
 make test       # every tests/*.txt in headless VICE (tools/c64run.py)
 python3 tests/media.py   # the disk and the tape boot to the title
+make shots      # the manuals' screenshots (docs/shots.txt, tools/shots.py), both languages
+make manuals    # docs/MANUAL.pdf, docs/MANUAL_GR.pdf (pip install markdown fpdf2)
 ```
 
 The tests run the packed file: they stop at the game's `start`, once it is unpacked.
