@@ -1,0 +1,33 @@
+# The hotel: La Cucaracha (traditional; the CPC's second half is its own), in
+# F, the CPC's tune an octave up on a mariachi trumpet. The bass on one and
+# three (root and fifth), the chords on the off-beats, a fill on the held notes.
+# A bar to start.
+# tune: hotel
+# quarter: 20
+# loop: yes
+
+pat rest1: r/1
+pat ma: @brass C4/8 C4/8 C4/8 F4/4. A4/4 | C4/8 C4/8 C4/8 F4/4. A4/4 |
+        F4/4 F4/8 E4/8 E4/8 D4/8 D4/8 C4/2 r/4. r/4 |
+        C4/8 C4/8 C4/8 E4/4. G4/4 | C4/8 C4/8 C4/8 E4/4. G4/4 |
+        C5/4 D5/8 C5/8 Bb4/8 A4/8 G4/8 F4/2 r/4. r/4
+pat mb: @brass A4/8 C5/8 A4/8 C5/8 A4/4 F4/4 | G4/8 Bb4/8 G4/8 Bb4/8 G4/4 E4/4 |
+        Bb4/8 A4/8 G4/8 F4/8 E4/4 G4/4 | A4/8. G4/8. F4/8 C5/2 |
+        A4/8 C5/8 A4/8 C5/8 A4/4 F4/4 | D5/8 F5/8 D5/8 Bb4/8 F4/4 Bb4/4 |
+        C5/8 Bb4/8 A4/8 G4/8 F4/8 E4/8 D4/8 E4/8 | F4/8. F4/8. F4/8 F4/4 r/4
+
+# bass: root on one, fifth on three (on C)
+pat bh: @bass C2/4 r/8 C2/8 G1/4 r/8 G1/8
+seq bA: bh+5*3 bh*4 bh+5
+seq bB: bh+5 bh*2 bh+5*2 bh-2 bh bh+5
+
+# drums and chords: a bar, the chord on C4
+pat dM: @kick C3/8 @hat C3/16 C3/16 @arpM C4/8 @hat C3/8 @kick C3/8 @hat C3/16 C3/16 @arpM C4/8 @snare C3/8
+pat dF: @kick C3/8 @snare C3/16 C3/16 @arpM C4/8 @snare C3/16 C3/16 @kick C3/8 @snare C3/16 C3/16
+        C3/16 C3/16 C3/16 C3/16
+seq dA: dM+5*3 dF dM*3 dF+5
+seq dB: dM+5 dM*2 dM+5*2 dM-2 dM dF+5
+
+v1: rest1 > ma+12 mb+12
+v2: bh+5 > bA bB
+v3: dM+5 > dA dB

@@ -1,0 +1,58 @@
+; The music (src/music.asm; the C64's version of the CPC's tests/music.txt): the title
+; tune, the stop's tune from the quay on, S / N / F1 (here: poke mus_key_new) off and on,
+; quiet when paused, in the siesta and once he's out; the effects borrow voice 3.
+; Tunes: 0 title, 1 airport, 2 ship ... (build/music.asm); $ff none.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+run 5
+expect snd_tune 0                       ; the title tune
+expect mus_live 1
+poke mus_key_new 1                      ; S: off
+run 2
+expect mus_on 0
+expect mus_live 0
+poke mus_key_new 1                      ; and on
+run 2
+expect mus_on 1
+expect mus_live 1
+run 1 fire                              ; the quay: the airport's tune already
+run 3
+expect snd_tune 1
+run 1 fire
+until game_state 0 -
+expect bld_tune 1
+run 30
+expect snd_tune 1
+expect mus_live 1
+expect spr_ena 1                        ; only Thanos: the crowd stayed outside
+
+run 1 esc                               ; paused: not a sound
+run 3
+expect mus_live 0
+run 1 esc
+run 10
+expect mus_live 1
+
+goto 0 11 21 right                      ; a trap: its sound takes voice 3
+run 1 fire
+run 2
+expect pl_state 1
+expect sid_own 4
+until pl_state 0 - 300
+run 60
+expect sid_own 0                        ; and gives it back
+expect mus_live 1
+
+poke siesta 1                           ; nor in quiet hours
+run 3
+expect mus_live 0
+poke siesta 0
+run 5
+expect mus_live 1
+poke pl_state 2                         ; nor once he's out
+run 5
+expect snd_tune #ff
+expect mus_live 0

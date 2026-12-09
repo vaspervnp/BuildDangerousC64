@@ -12,6 +12,9 @@ version's README and manual.
 
 Bilingual: **English (default) and Greek**, L on the title screen.
 
+The sequel, **Relax Dangerous**, is in [DangerousII](DangerousII) (its own Makefile and
+README).
+
 **Player's manual:** [English](docs/MANUAL.md) ([PDF](docs/MANUAL.pdf)) ·
 [Ελληνικά](docs/MANUAL_GR.md) ([PDF](docs/MANUAL_GR.pdf))
 

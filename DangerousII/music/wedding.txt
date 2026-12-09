@@ -1,0 +1,31 @@
+# The wedding: the Bridal Chorus (Wagner, Lohengrin, 1850), in F, the CPC's
+# tune an octave up: on the organ over held chords, then on the brass over
+# harp-like chords and a soft drum. A chord each half bar (the CPC's, with C7
+# where the tune turns home); the bass on the root, or the fifth.
+# tune: wedding
+# quarter: 32
+# loop: yes
+
+pat ma: @organ C4/4 F4/8. F4/16 F4/2 | C4/4 G4/8. E4/16 F4/2 |
+        C4/4 F4/8. Bb4/16 Bb4/4 A4/8 G4/8 | F4/4 E4/8 F4/8 G4/2 |
+        C4/4 F4/8. F4/16 F4/2 | C4/4 G4/8. E4/16 F4/2 |
+        C4/4 F4/8. A4/16 C5/4 A4/8 F4/8 | G4/4 A4/8. G4/16 F4/2
+pat mb: @brass C4/4 F4/8. F4/16 F4/2 | C4/4 G4/8. E4/16 F4/2 |
+        C4/4 F4/8. Bb4/16 Bb4/4 A4/8 G4/8 | F4/4 E4/8 F4/8 G4/2 |
+        C4/4 F4/8. F4/16 F4/2 | C4/4 G4/8. E4/16 F4/2 |
+        C4/4 F4/8. A4/16 C5/4 A4/8 F4/8 | G4/4 A4/8. G4/16 F4/4 C4/4
+
+# half a bar each: F F | C7 F | Bb Bb | F C | F F | C7 F | F F | C7 F
+pat bh: @sbass C2/2
+seq bA: bh+5 bh bh bh+5 bh-2 bh+5 bh+5 bh bh+5 bh bh bh+5 bh+5 bh bh bh+5
+
+pat pM: @padM C4/2
+seq cP: pM+5*2 pM pM+5 pM-2*2 pM+5 pM pM+5*2 pM pM+5 pM+5*2 pM pM+5
+pat aM: @kick C3/8 @arpM C4/8 C4/8 C4/8
+pat a7: @kick C3/8 @arp7 C4/8 C4/8 C4/8
+pat aF: @kick C3/8 @arpM C4/8 @snare C3/16 C3/16 C3/16 C3/16
+seq cA: aM+5*2 a7 aM+5 aM-2*2 aM+5 a7 aM+5*2 a7 aM+5 aM+5*2 a7 aF+5
+
+v1: ma+12 mb+12
+v2: bA*2
+v3: cP cA

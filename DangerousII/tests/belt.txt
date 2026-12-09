@@ -1,0 +1,27 @@
+; The baggage belt (player.asm): standing on it he is carried right, quickly if he walks
+; along with it, slowly against. Check-in, 1st floor: columns 2-13, running right.
+poke calls_enabled 0
+poke nephew_enabled 0
+poke workers_enabled 0
+poke tasha_enabled 0
+poke siestas_enabled 0
+run 5
+run 1 fire                      ; title: start
+run 3
+run 1 fire                      ; skip the intro
+until game_state 0 -
+run 1
+goto 0 17 21 right
+goto 0 24 14 up
+goto 0 14 14 left               ; off the end of it: solid ground
+run 40
+expect pl_x 14
+goto 0 4 14 left                ; up against it: slow
+run 40                          ; a step every 8 frames: carried along
+expect pl_x 8
+expect pl_dir 1                 ; still facing the way he was
+run 15 right                    ; along with it: 3 frames a step
+expect pl_x 13
+shot belt
+run 60                          ; and off the end: it lets him go
+expect pl_x 14

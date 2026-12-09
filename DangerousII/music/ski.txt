@@ -1,0 +1,32 @@
+# The Avalanche: The Blue Danube (Johann Strauss II, 1866), on the ice rink, in
+# D, the CPC's 33 bars of 3/4. A saw on the tune (the strings), the bass on one
+# (root and fifth, a bar each), the chords on two and three. The long F#5 is a
+# dotted half and a rest (a note is at most 64 ticks).
+# tune: ski
+# quarter: 20
+# loop: yes
+
+pat ma: @saw r/2 D4/4 | D4/4 F#4/4 A4/4 | A4/2 A5/4 | A5/4 r/4 F#5/4 |
+        F#5/4 r/4 D4/4 | D4/4 F#4/4 A4/4 | A4/2 A5/4 | A5/4 r/4 G5/4 |
+        G5/4 r/4 C#4/4 | C#4/4 E4/4 B4/4 | B4/2 B5/4 | B5/4 r/4 G5/4 |
+        G5/4 r/4 C#4/4 | C#4/4 E4/4 B4/4 | B4/2 B5/4 | B5/4 r/4 F#5/4
+pat mb: @saw F#5/4 r/4 D4/4 | D4/4 F#4/4 A4/4 | D5/2 D6/4 | D6/4 r/4 A5/4 |
+        A5/4 r/4 D4/4 | D4/4 F#4/4 A4/4 | D5/2 D6/4 | D6/4 r/4 B5/4 |
+        B5/4 r/4 E4/4 | E4/4 G4/4 B4/4 | B4/2. | B4/4 G#4/4 A4/4 |
+        F#5/2. | r/4 D5/4 F#4/4 | F#4/2 E4/4 | B4/2 A4/4 | D4/4 r/2
+
+# bass: one bar, on C: the root (wr) or the fifth below (wf; above it on A)
+pat wr: @sbass C2/4 r/2
+pat wf: @sbass G1/4 r/2
+seq bA: wr+2 wf+2 wr+2 wf+2 wr+2 wf+2 wr+2 wr-3 wf+9 wr-3 wf+9 wr-3 wf+9 wr-3 wf+9 wr+2
+seq bB: wf+2 wr+2 wf+2 wr+2 wf+2 wr+2 wf+2 wr-5 wr+4 wf+4 wr+4 wr+4 wr+2 wf+2 wr-3 wf+9 wr+2
+
+# the chords on two and three, the chord on C4
+pat cM: @hat C3/4 @arpM C4/4 C4/4
+pat cm: @hat C3/4 @arpm C4/4 C4/4
+seq cA: cM+2*7 cM-3*8 cM+2
+seq cB: cM+2*7 cM-5 cm+4*3 cM+4 cM+2*2 cM-3*2 cM+2
+
+v1: ma mb
+v2: bA bB
+v3: cA cB

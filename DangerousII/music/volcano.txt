@@ -1,0 +1,75 @@
+# The Grand Volcano: In the Hall of the Mountain King (Grieg, 1875), faster and
+# faster: five passes of the CPC's eight bars, the eighth note 16, 14, 12, 10 and
+# 8 ticks (the CPC's tempo 8 down to 4), each pass busier and the tune an octave
+# up from the third; it loops on the fastest. A staccato note and its rest make
+# each beat (so 14 and 10 ticks can be written at quarter 16).
+# tune: volcano
+# quarter: 16
+# loop: yes
+
+pat m16a: @dbass B3/8 r/8 C#4/8 r/8 D4/8 r/8 E4/8 r/8 F#4/8 r/8 D4/8 r/8 F#4/8
+        r/4. F4/8 r/8 C#4/8 r/8 F4/8 r/4. E4/8 r/8 C4/8 r/8 E4/8 r/4. B3/8
+        r/8 C#4/8 r/8 D4/8 r/8 E4/8 r/8 F#4/8 r/8 D4/8 r/8 F#4/8 r/8 B4/8
+        r/8 A4/8 r/8 F#4/8 r/8 D4/8 r/8 F#4/8 r/8 A4/2 r/2
+pat m16b: @dbass F#4/8 r/8 G#4/8 r/8 A#4/8 r/8 B4/8 r/8 C#5/8 r/8 A#4/8 r/8 C#5/8
+        r/4. D5/8 r/8 A#4/8 r/8 D5/8 r/4. C#5/8 r/8 A#4/8 r/8 C#5/8 r/4. F#4/8
+        r/8 G#4/8 r/8 A#4/8 r/8 B4/8 r/8 C#5/8 r/8 A#4/8 r/8 C#5/8 r/4. D5/8
+        r/8 A#4/8 r/8 D5/8 r/4. C#5/2 r/2
+pat m14a: @lead B3/8 r/16. C#4/8 r/16. D4/8 r/16. E4/8 r/16. F#4/8 r/16. D4/8 r/16. F#4/8
+        r/4 r/16 F4/8 r/16. C#4/8 r/16. F4/8 r/4 r/16 E4/8 r/16. C4/8 r/16. E4/8
+        r/4 r/16 B3/8 r/16. C#4/8 r/16. D4/8 r/16. E4/8 r/16. F#4/8 r/16. D4/8 r/16.
+        F#4/8 r/16. B4/8 r/16. A4/8 r/16. F#4/8 r/16. D4/8 r/16. F#4/8 r/16. A4/2 r/4.
+pat m14b: @lead F#4/8 r/16. G#4/8 r/16. A#4/8 r/16. B4/8 r/16. C#5/8 r/16. A#4/8 r/16. C#5/8
+        r/4 r/16 D5/8 r/16. A#4/8 r/16. D5/8 r/4 r/16 C#5/8 r/16. A#4/8 r/16. C#5/8
+        r/4 r/16 F#4/8 r/16. G#4/8 r/16. A#4/8 r/16. B4/8 r/16. C#5/8 r/16. A#4/8 r/16.
+        C#5/8 r/4 r/16 D5/8 r/16. A#4/8 r/16. D5/8 r/4 r/16 C#5/2 r/4.
+pat m12a: @saw B3/8 r/16 C#4/8 r/16 D4/8 r/16 E4/8 r/16 F#4/8 r/16 D4/8 r/16 F#4/8
+        r/4 F4/8 r/16 C#4/8 r/16 F4/8 r/4 E4/8 r/16 C4/8 r/16 E4/8 r/4 B3/8
+        r/16 C#4/8 r/16 D4/8 r/16 E4/8 r/16 F#4/8 r/16 D4/8 r/16 F#4/8 r/16 B4/8
+        r/16 A4/8 r/16 F#4/8 r/16 D4/8 r/16 F#4/8 r/16 A4/4. r/4.
+pat m12b: @saw F#4/8 r/16 G#4/8 r/16 A#4/8 r/16 B4/8 r/16 C#5/8 r/16 A#4/8 r/16 C#5/8
+        r/4 D5/8 r/16 A#4/8 r/16 D5/8 r/4 C#5/8 r/16 A#4/8 r/16 C#5/8 r/4 F#4/8
+        r/16 G#4/8 r/16 A#4/8 r/16 B4/8 r/16 C#5/8 r/16 A#4/8 r/16 C#5/8 r/4 D5/8
+        r/16 A#4/8 r/16 D5/8 r/4 C#5/4. r/4.
+pat m10a: @brass B3/16. r/16 C#4/16. r/16 D4/16. r/16 E4/16. r/16 F#4/16. r/16 D4/16. r/16 F#4/8
+        r/8. F4/16. r/16 C#4/16. r/16 F4/8 r/8. E4/16. r/16 C4/16. r/16 E4/8 r/8. B3/16.
+        r/16 C#4/16. r/16 D4/16. r/16 E4/16. r/16 F#4/16. r/16 D4/16. r/16 F#4/16. r/16 B4/16.
+        r/16 A4/16. r/16 F#4/16. r/16 D4/16. r/16 F#4/16. r/16 A4/4. r/4
+pat m10b: @brass F#4/16. r/16 G#4/16. r/16 A#4/16. r/16 B4/16. r/16 C#5/16. r/16 A#4/16. r/16 C#5/8
+        r/8. D5/16. r/16 A#4/16. r/16 D5/8 r/8. C#5/16. r/16 A#4/16. r/16 C#5/8 r/8. F#4/16.
+        r/16 G#4/16. r/16 A#4/16. r/16 B4/16. r/16 C#5/16. r/16 A#4/16. r/16 C#5/8 r/8. D5/16.
+        r/16 A#4/16. r/16 D5/8 r/8. C#5/4. r/4
+pat m8a: @brass B3/8 C#4/8 D4/8 E4/8 F#4/8 D4/8 F#4/8 r/8 F4/8 C#4/8 F4/8 r/8 E4/8
+        C4/8 E4/8 r/8 B3/8 C#4/8 D4/8 E4/8 F#4/8 D4/8 F#4/8 B4/8 A4/8 F#4/8 D4/8
+        F#4/8 A4/4 r/4
+pat m8b: @brass F#4/8 G#4/8 A#4/8 B4/8 C#5/8 A#4/8 C#5/8 r/8 D5/8 A#4/8 D5/8 r/8 C#5/8
+        A#4/8 C#5/8 r/8 F#4/8 G#4/8 A#4/8 B4/8 C#5/8 A#4/8 C#5/8 r/8 D5/8 A#4/8 D5/8
+        r/8 C#5/4 r/4
+
+pat b16: @bass C2/4. r/2 r/8 G1/4. r/2 r/8
+pat b14: @bass C2/8. r/4 C2/8. r/4 G1/8. r/4 G1/8. r/4
+pat b12: @bass C2/8 r/16 C3/16. r/16. C2/8 r/16 C3/16. r/16. G1/8 r/16 G2/16. r/16. G1/8 r/16 G2/16. r/16.
+pat b10: @bass C2/16. r/16 C3/16. r/16 C2/16. r/16 C3/16. r/16 G1/16. r/16 G2/16. r/16 G1/16. r/16 G2/16. r/16
+pat b8: @bass C2/8 C3/8 C2/8 C3/8 G1/8 G2/8 G1/8 G2/8
+
+pat d16: @kick C3/2 @dist C4/2 @kick C3/2 @dist C4/2
+pat d14: @kick C3/8 r/16. @hat C3/8 r/16. @dist C4/8 r/16. @hat C3/8 r/16. @kick C3/8 r/16. @hat C3/8 r/16. @dist C4/8 r/16. @hat C3/8 r/16.
+pat d12: @kick C3/8. @hat C3/8. @dist C4/8. @snare C3/8. @kick C3/8. @hat C3/8. @dist C4/8. @snare C3/8.
+pat d10: @kick C3/16. r/16 @hat C3/16. r/16 @dist C4/16. r/16 @snare C3/16. r/16 @kick C3/16. r/16 C3/16. r/16 @dist C4/16. r/16 @snare C3/16. r/16
+pat d8: @kick C3/8 @snare C3/8 @dist C4/8 @snare C3/8 @kick C3/8 @snare C3/8 @dist C4/8 @snare C3/16 C3/16
+
+# the chords a bar: Bm Bm Bm D F# F# F# F# (the bass on C2, the power chord on C4)
+seq B16: b16-1*3 b16+2 b16+6*4
+seq D16: d16-1*3 d16+2 d16-6*4
+seq B14: b14-1*3 b14+2 b14+6*4
+seq D14: d14-1*3 d14+2 d14-6*4
+seq B12: b12-1*3 b12+2 b12+6*4
+seq D12: d12-1*3 d12+2 d12-6*4
+seq B10: b10-1*3 b10+2 b10+6*4
+seq D10: d10-1*3 d10+2 d10-6*4
+seq B8: b8-1*3 b8+2 b8+6*4
+seq D8: d8-1*3 d8+2 d8-6*4
+
+v1: m16a m16b m14a m14b m12a+12 m12b+12 m10a+12 m10b+12 > m8a+12 m8b+12
+v2: B16 B14 B12 B10 > B8
+v3: D16 D14 D12 D10 > D8
