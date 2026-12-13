@@ -97,6 +97,17 @@ make test       # every tests/*.txt in headless VICE (tools/c64run.py)
 python3 tests/media.py   # the disk and the tape boot to the title
 make shots      # the manuals' screenshots (docs/shots.txt, tools/shots.py), both languages
 make manuals    # docs/MANUAL.pdf, docs/MANUAL_GR.pdf (pip install markdown fpdf2)
+make video      # build/video: five minutes of it, in English and in Greek, 1920x1080, with sound
 ```
+
+`make video`: `build/video/relax_dangerous_en.mp4` and `relax_dangerous_gr.mp4`, five minutes
+each, and not a word about how it ends. As on the CPC, each is cut from a whole game that plays
+itself: `tools/play.py` (the CPC's, driving VICE through its monitor) plans its way round with
+`tools/route.py`, waits for Tasha to look away, jumps, ducks, advises Lakis, and lets the funny
+things go wrong once each. It takes every frame's picture at the frame interrupt, and VICE's
+reSID records the sound beside it, in step with the emulation (VICE at its own speed: warp
+records silence). `tools/video.py` makes the cuts listed in `videos/trip_en.txt` and
+`videos/trip_gr.txt`, by frame number; they go with this version of the game, and have to be
+found again after changing it (`video.py ... --sheet` shows them at a glance).
 
 The tests run the packed file: they stop at the game's `start`, once it is unpacked.

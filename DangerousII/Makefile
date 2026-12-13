@@ -4,6 +4,7 @@
 #   make test       -> every tests/*.txt script, headless in VICE (tools/c64run.py)
 #   make shots      -> docs/img/{en,gr}/*.png, docs/img/traps.png (the manuals' pictures)
 #   make manuals    -> docs/MANUAL.pdf, docs/MANUAL_GR.pdf
+#   make video      -> build/video/relax_dangerous_{en,gr}.mp4: five minutes of it
 #   make art        -> check the pictures (they are painted by tools/art/gen_c64_art.lua
 #                      in Aseprite)
 
@@ -87,10 +88,26 @@ manuals: docs/MANUAL.pdf docs/MANUAL_GR.pdf
 docs/%.pdf: docs/%.md tools/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
 	$(PY) tools/mkmanual.py $< $@
 
+# Five minutes of it, cut (videos/trip_en.txt) from a whole game that tools/play.py plays by
+# itself in VICE, at VICE's own speed (about half an hour), in English and in Greek
+# (videos/trip_gr.txt): build/video/relax_dangerous_{en,gr}.mp4, 1920x1080. Needs ffmpeg.
+video: $(B)/video/relax_dangerous_en.mp4 $(B)/video/relax_dangerous_gr.mp4
+
+$(B)/video/trip_en.mkv: $(PRG) tools/play.py tools/route.py
+	mkdir -p $(B)/video
+	$(PY) tools/play.py $(B)/video/trip_en --lang en --wait 313
+
+$(B)/video/trip_gr.mkv: $(PRG) tools/play.py tools/route.py
+	mkdir -p $(B)/video
+	$(PY) tools/play.py $(B)/video/trip_gr --lang gr --wait 373
+
+$(B)/video/relax_dangerous_%.mp4: videos/trip_%.txt $(B)/video/trip_%.mkv tools/video.py
+	$(PY) tools/video.py $< $(B)/video/trip_$* $@
+
 run: $(B)/rd.d64
 	$(X64) -autostart $(B)/rd.d64
 
 clean:
 	rm -rf $(B)
 
-.PHONY: all test art shots manuals run clean
+.PHONY: all test art shots manuals video run clean

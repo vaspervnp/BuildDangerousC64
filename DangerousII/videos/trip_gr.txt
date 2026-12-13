@@ -1,0 +1,59 @@
+; The video, in Greek: five minutes of a whole game (make video). Not how it ends, though.
+; For tools/video.py. The frames are those of tools/play.py --lang gr --wait 373, and go with the
+; game as it was then: after changing it, find them again (build/video/trip_gr.events).
+
+boot 7 LOAD"RD",8 | RUN
+24 330                  ; the title
+
+; 1. The airport
+383 1066                ; Don Mustachio, Tasha, the first trap
+1290 1500               ; a suitcase press
+1770 1970               ; a cocktail
+2280 2760               ; the gate; Lakis phones: bad advice
+2990 3300               ; Customs
+3480 3700               ; Bambis
+4340 4640               ; a frisbee; an ice cream
+4810 5266               ; out, and the results
+
+; 2. The ship
+5350 5690
+5850 6050               ; the porthole
+6480 6820               ; the bridge
+7000 7250               ; she leans; a barrel
+7880 8300               ; siesta, and how to end it
+9400 9700               ; she leans the other way
+10680 10900             ; quiet hours again
+
+; 3. The hotel
+12740 13080             ; timeshare
+13500 13900             ; the buffet
+14540 14900             ; the conga
+15380 15850             ; quiet hours
+18740 18970             ; the slide that goes up
+19120 19420             ; the roof
+
+; 4. The tomb
+21840 22340
+22440 22940             ; an old trap; cursed
+23480 24030             ; Lakis
+26100 26600             ; a deckchair; a selfie
+
+; 5. The snow
+30300 30750
+30980 31130             ; an ice cream, the sauna
+31970 32260             ; Mrs Eternia
+32600 33060             ; siesta; Lakis
+35200 35450             ; Bambis, jumped
+
+; 6. The volcano
+38280 38580
+39280 39680             ; Bambis
+39900 40050             ; the papers
+41450 41800             ; an earthquake, and the conga
+42050 42350             ; the grill
+43240 43600             ; the conga, jumped
+45500 45760             ; another earthquake
+47070 48126~~           ; the cork; all the way round
+
+text 3.5 ΚΑΙ ΜΕΤΑ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
+24 338~~

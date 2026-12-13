@@ -1,0 +1,56 @@
+; The video, in English: five minutes of a whole game (make video). Not how it ends, though.
+; For tools/video.py. The frames are those of tools/play.py --lang en --wait 313, and go with the
+; game as it was then: after changing it, find them again (build/video/trip_en.events).
+
+boot 7 LOAD"RD",8 | RUN
+24 330                  ; the title
+
+; 1. The airport
+317 1000                ; Don Mustachio, Tasha, the first trap
+1700 1900               ; a cocktail
+2200 2560               ; Tasha sees
+2930 3460               ; a frisbee; Bambis; Lakis phones: bad advice
+4300 4640               ; an ice cream
+4760 5217               ; out, and the results
+
+; 2. The ship
+5300 5640
+5800 6000               ; the porthole
+6700 7080               ; Lakis again
+7680 8100               ; siesta, and how to end it
+9690 10060              ; she leans; a barrel
+
+; 3. The hotel
+12560 12900             ; timeshare
+13300 13700             ; the buffet
+14500 14900             ; the conga
+15330 15800             ; quiet hours
+18330 18560             ; the slide that goes up
+19190 19420             ; the roof
+
+; 4. The tomb
+21400 21900
+22000 22500             ; an old trap; cursed
+23050 23600             ; Lakis
+25200 25700             ; a deckchair; a selfie
+
+; 5. The snow
+30000 30450
+30650 30800             ; an ice cream, the sauna
+32050 32340             ; Mrs Eternia
+32700 33200             ; siesta
+33280 33580             ; the rink
+35000 35450             ; the summit
+
+; 6. The volcano
+38700 39000
+39600 40000             ; Bambis, jumped and not
+40420 40800             ; an earthquake, and the conga
+41000 41145             ; the papers
+42560 42850             ; the crater
+44400 44800             ; the conga, jumped
+45380 45720             ; the honeymoon suite
+48280 49340~~           ; the cork; all the way round
+
+text 3.5 AND THEN? | | PLAY IT AND SEE.
+24 338~~
